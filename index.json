@@ -897,7 +897,7 @@
       "author": "Palm <629368283354628116> (https://github.com/sponsors/PalmDevs \"Donations\") (https://palmdevs.me \"Website\") (https://github.com/PalmDevs \"GitHub\")",
       "icon": "ChatCheckIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -917,6 +917,19 @@
           "url": "https://community.valenced.app/pool/palmdevs.better-chat-buttons@1.0.1.zip",
           "sha256": "5875e1411c66fba695cf4c19bf34245b4f0a7808e2b8c1beece72cf36bf21abb",
           "size": 1961,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            }
+          }
+        },
+        "1.0.2": {
+          "url": "https://community.valenced.app/pool/palmdevs.better-chat-buttons@1.0.2.zip",
+          "sha256": "6c19ebb16df2135a09d394d527e513896b4a189c3152a379a3154232d696d616",
+          "size": 1966,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
