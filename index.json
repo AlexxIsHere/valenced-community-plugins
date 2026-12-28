@@ -566,13 +566,29 @@
       ],
       "icon": "EmojiSmilingFaceWithHeartsIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://community.valenced.app/pool/dev.zaveqo.expression-utils@1.0.0.zip",
           "sha256": "e087b69b5a462712ca2bb0ff184f51eac928d7e9dd402f6478980ea4a4d1908c",
           "size": 27858,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "dev.zaveqo.toast-api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/dev.zaveqo.expression-utils@1.0.1.zip",
+          "sha256": "ab5801a49920bc53f862996f228d57e0b3f2f4df3ac40792f01dd633f5441ad6",
+          "size": 28026,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
