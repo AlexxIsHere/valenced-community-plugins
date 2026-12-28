@@ -714,6 +714,30 @@
         }
       }
     },
+    "hxraira.mutual-group-dms": {
+      "name": "Mutual Group DMs",
+      "description": "See group DMs you share with someone on their profile.",
+      "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+      "icon": "GroupIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://community.valenced.app/pool/hxraira.mutual-group-dms@1.0.0.zip",
+          "sha256": "2d79323f275fb9627caceb57a1360d06b4f33362d9c757e442b1ec7c3144a55c",
+          "size": 3223,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "k1ngop.anonymous-file-names": {
       "name": "Anonymous File Names",
       "description": "Randomizes file names before you upload them.",
