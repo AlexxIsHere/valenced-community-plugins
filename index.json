@@ -743,6 +743,30 @@
         }
       }
     },
+    "hieuxyz.double-tap-to-reply": {
+      "name": "Double Tap to Reply",
+      "description": "Double-tap any message in chat to quickly reply to it.",
+      "author": "hieuxyz <994819569795485747> (https://github.com/hieuxyz00 \"GitHub\")",
+      "icon": "ChatDotsIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://community.valenced.app/pool/hieuxyz.double-tap-to-reply@1.0.0.zip",
+          "sha256": "f991762b908aa8c73b7a1bc5ec8a8b49777146ecf5e76e8ba8b173a79236e14d",
+          "size": 1393,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=352.2 <=361.8"
+            }
+          }
+        }
+      }
+    },
     "hxraira.mutual-group-dms": {
       "name": "Mutual Group DMs",
       "description": "See group DMs you share with someone on their profile.",
