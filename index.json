@@ -786,13 +786,26 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "GroupIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://community.valenced.app/pool/hxraira.mutual-group-dms@1.0.0.zip",
           "sha256": "2d79323f275fb9627caceb57a1360d06b4f33362d9c757e442b1ec7c3144a55c",
           "size": 3223,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/hxraira.mutual-group-dms@1.0.1.zip",
+          "sha256": "101d3a12ac309b3d3aa9f368691a0ecaf26483a8b38e71d5c95774602d954984",
+          "size": 3252,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
