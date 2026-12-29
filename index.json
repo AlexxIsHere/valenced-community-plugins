@@ -66,7 +66,7 @@
       ],
       "icon": "FileIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -92,6 +92,19 @@
             },
             "discord": {
               "version": "*"
+            }
+          }
+        },
+        "1.0.2": {
+          "url": "https://community.valenced.app/pool/contrabag.file-size-on-picker@1.0.2.zip",
+          "sha256": "701b80eda33362182c81efdcdf1ff499f3ecf8c45ad850b34e59f52d40bc836a",
+          "size": 1821,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
             }
           }
         }
