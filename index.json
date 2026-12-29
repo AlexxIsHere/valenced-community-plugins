@@ -442,13 +442,13 @@
     "dev.nexza.read-all-notifications": {
       "name": "Read All Notifications",
       "description": "Mark unread server channels as read with a button under your DMs in the server list.",
-      "author": "unalivin (https://github.com/unalivin \"GitHub\")",
+      "author": "Volanthe (https://github.com/volanthe \"GitHub\")",
       "contributors": [
         "kemo (https://github.com/kem0x \"GitHub\")"
       ],
       "icon": "ChatCheckIcon",
       "channels": {
-        "latest": "1.0.2"
+        "latest": "1.0.3"
       },
       "versions": {
         "1.0.0": {
@@ -481,6 +481,19 @@
           "url": "https://community.valenced.app/pool/dev.nexza.read-all-notifications@1.0.2.zip",
           "sha256": "dca02083d5cc80bfa69beab1d02affeb00ab5b81f787bfb083f78c9440e7d03a",
           "size": 2934,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.3": {
+          "url": "https://community.valenced.app/pool/dev.nexza.read-all-notifications@1.0.3.zip",
+          "sha256": "c7704fe8856ca13398947c53be8505c3e84b23922417090a592763b77475ebee",
+          "size": 2930,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
