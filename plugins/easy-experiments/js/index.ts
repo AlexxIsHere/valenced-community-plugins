@@ -42,7 +42,6 @@ export default plugin<{ jsonStorage: PluginSettings }>({
 		applyExperiments({
 			animatedKeyboard: false,
 			reactCompiler: false,
-			fastimage: false,
 		})
 	},
 
@@ -51,7 +50,6 @@ export default plugin<{ jsonStorage: PluginSettings }>({
 
 function applyExperiments({
 	animatedKeyboard,
-	fastimage,
 	reactCompiler,
 }: Partial<PluginSettings>) {
 	if (animatedKeyboard !== undefined && Platform.OS === 'android') {
@@ -59,9 +57,6 @@ function applyExperiments({
 			'2025-08-animated-keyboard-android',
 			animatedKeyboard ? 1 : null,
 		)
-	}
-	if (fastimage !== undefined && Platform.OS === 'android') {
-		overrideExperiment('2026-10-android-fastimage-apng', fastimage ? 1 : null)
 	}
 	if (reactCompiler !== undefined) {
 		overrideExperiment(

@@ -69,19 +69,6 @@ export default function Settings({
 				)}
 
 				<TableRowGroup title="Performance">
-					{Platform.OS === 'android' ? (
-						<TableSwitchRow
-							icon={<TableRowAssetIcon name="ImageSparkleIcon" />}
-							label="FastImage"
-							subLabel="Enables FastImage for better image loading performance"
-							value={fastimage}
-							onValueChange={(enabled: boolean) =>
-								storage.set({ fastimage: enabled })
-							}
-						/>
-					) : (
-						<></>
-					)}
 					<TableSwitchRow
 						icon={<TableRowAssetIcon name="WrenchIcon" />}
 						label="React Compiler"
