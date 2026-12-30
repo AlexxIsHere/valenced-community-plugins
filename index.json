@@ -287,13 +287,26 @@
       "author": "cocobo1 <767650984175992833> (https://cocobo1.dev \"Website\") (https://github.com/c0c0b01 \"GitHub\") (https://github.com/sponsors/c0c0b01 \"Donate\")",
       "icon": "ic_swipe_reply_24px",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://community.valenced.app/pool/dev.cocobo1.easy-reply@1.0.0.zip",
           "sha256": "f35853748c638df209090ab5dbe2687f262310483b494d1dc2600185d1d6fec3",
           "size": 3429,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15 <=360.15"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://community.valenced.app/pool/dev.cocobo1.easy-reply@1.0.1.zip",
+          "sha256": "84d55a736f3edf6174f8ba8e16ba446e0dc143e156ce0524d41313bce47d0644",
+          "size": 3543,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
