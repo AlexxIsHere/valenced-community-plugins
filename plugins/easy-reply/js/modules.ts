@@ -1,4 +1,5 @@
 import { ActionSheetActionCreatorsModuleId } from '@valenced/discord/actions'
+import { withStoreName } from '@valenced/discord/flux'
 import { getModules, lookupModule } from '@valenced/modules/finders'
 import { withDependencies, withProps } from '@valenced/modules/finders/filters'
 import type {
@@ -96,71 +97,122 @@ export function findModules(
 	)
 }
 
-function moduleIdByProps<T extends Record<string, any>>(
-	...props: Array<keyof T>
-): number | undefined {
-	try {
-		const [, id] = lookupModule(
-			withProps<T>(...(props as [keyof T, ...Array<keyof T>])),
-		)
-		return id
-	} catch {
-		return undefined
-	}
-}
-
-function lookupWithAnyDeps<T extends Record<string, any>>(
-	depIds: number[],
-	...props: Array<keyof T>
-): T | undefined {
-	if (!depIds.length) return undefined
-
-	try {
-		const [exports] = lookupModule(
-			withDependencies(withDependencies.unordered(depIds)).and(
-				withProps<T>(...(props as [keyof T, ...Array<keyof T>])),
-			),
-		)
-		return exports as T | undefined
-	} catch {
-		return undefined
-	}
-}
-
-export function resolvePickerModules() {
-	if (
-		reactionUtils &&
-		openEmojiPicker &&
-		reactionActionCreators &&
-		reactionUtilsShared
+function resolveReactionUtils(): ReactionUtilsModule | undefined {
+	const [existing] = lookupModule(
+		withProps<ReactionUtilsModule>('handleAddNewReactions'),
 	)
-		return
+	if (existing) return existing
+
+	const [, channelStoreId] = lookupModule(withStoreName('ChannelStore'))
+	const [, messageStoreId] = lookupModule(withStoreName('MessageStore'))
+	const [, userStoreId] = lookupModule(withStoreName('UserStore'))
+	const [, reactionCreatorsId] = lookupModule(
+		withProps('addReaction', 'getReactors'),
+	)
+	if (
+		channelStoreId === undefined ||
+		messageStoreId === undefined ||
+		userStoreId === undefined
+	)
+		return undefined
 
 	const depIds = [
 		ActionSheetActionCreatorsModuleId,
-		moduleIdByProps<ReactionActionCreatorsModule>('addReaction', 'getReactors'),
-		moduleIdByProps<ReactionUtilsSharedModule>(
-			'toReactionEmoji',
-			'emojiEquals',
-		),
-		moduleIdByProps<{ getChannel: unknown }>('getChannel'),
-		moduleIdByProps<{ getCurrentUser: unknown }>('getCurrentUser'),
-		moduleIdByProps<{ getMessage: unknown }>('getMessage'),
+		channelStoreId,
+		messageStoreId,
+		userStoreId,
+		reactionCreatorsId,
 	].filter((id): id is number => typeof id === 'number')
+	const [resolved] = lookupModule(
+		withProps<ReactionUtilsModule>('handleAddNewReactions').and(
+			withDependencies(withDependencies.unordered(depIds)),
+		),
+	)
+	return resolved
+}
 
-	reactionUtils ??= lookupWithAnyDeps(depIds, 'handleAddNewReactions')
-	openEmojiPicker ??= lookupWithAnyDeps(
-		[ActionSheetActionCreatorsModuleId],
-		'openEmojiPickerActionSheet',
+function resolveOpenEmojiPicker():
+	| OpenEmojiPickerActionSheetModule
+	| undefined {
+	const [existing] = lookupModule(
+		withProps<OpenEmojiPickerActionSheetModule>('openEmojiPickerActionSheet'),
 	)
-	reactionActionCreators ??= lookupWithAnyDeps(
-		depIds,
-		'addReaction',
-		'getReactors',
+	if (existing) return existing
+
+	const [resolved] = lookupModule(
+		withProps<OpenEmojiPickerActionSheetModule>(
+			'openEmojiPickerActionSheet',
+		).and(
+			withDependencies(
+				withDependencies.unordered([ActionSheetActionCreatorsModuleId]),
+			),
+		),
 	)
-	reactionUtilsShared ??= lookupWithAnyDeps(
-		depIds,
-		'toReactionEmoji',
-		'emojiEquals',
+	return resolved
+}
+
+function resolveReactionActionCreators():
+	| ReactionActionCreatorsModule
+	| undefined {
+	const [existing] = lookupModule(
+		withProps<ReactionActionCreatorsModule>('addReaction', 'getReactors'),
 	)
+	if (existing) return existing
+
+	const [, channelStoreId] = lookupModule(withStoreName('ChannelStore'))
+	const [, messageStoreId] = lookupModule(withStoreName('MessageStore'))
+	const [, authenticationStoreId] = lookupModule(
+		withStoreName('AuthenticationStore'),
+	)
+	if (
+		channelStoreId === undefined ||
+		messageStoreId === undefined ||
+		authenticationStoreId === undefined
+	)
+		return undefined
+
+	const [resolved] = lookupModule(
+		withProps<ReactionActionCreatorsModule>('addReaction', 'getReactors').and(
+			withDependencies(
+				withDependencies.unordered([
+					channelStoreId,
+					messageStoreId,
+					authenticationStoreId,
+				]),
+			),
+		),
+	)
+	return resolved
+}
+
+function resolveReactionUtilsShared(): ReactionUtilsSharedModule | undefined {
+	const [existing] = lookupModule(
+		withProps<ReactionUtilsSharedModule>('toReactionEmoji', 'emojiEquals'),
+	)
+	if (existing) return existing
+
+	const [, authenticationStoreId] = lookupModule(
+		withStoreName('AuthenticationStore'),
+	)
+	const [, emojiConstantsId] = lookupModule(
+		withProps('EmojiIntention', 'EmojiInteractionPoint'),
+	)
+	if (authenticationStoreId === undefined || emojiConstantsId === undefined)
+		return undefined
+
+	const [resolved] = lookupModule(
+		withProps<ReactionUtilsSharedModule>('toReactionEmoji', 'emojiEquals').and(
+			withDependencies(
+				withDependencies.unordered([authenticationStoreId, emojiConstantsId]),
+			),
+		),
+	)
+	return resolved
+}
+
+export function resolvePickerModules() {
+	reactionUtils ??= resolveReactionUtils()
+	openEmojiPicker ??= resolveOpenEmojiPicker()
+	reactionActionCreators ??= resolveReactionActionCreators()
+	reactionUtilsShared ??= resolveReactionUtilsShared()
 }

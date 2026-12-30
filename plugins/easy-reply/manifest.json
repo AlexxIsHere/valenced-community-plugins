@@ -4,7 +4,7 @@
 	"name": "Easy Reply",
 	"description": "Lets you reply and react to notifications without leaving your current chat",
 	"author": "cocobo1 <767650984175992833> (https://cocobo1.dev \"Website\") (https://github.com/c0c0b01 \"GitHub\") (https://github.com/sponsors/c0c0b01 \"Donate\")",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"icon": "ic_swipe_reply_24px",
 	"dependencies": {
 		"valenced.api": {

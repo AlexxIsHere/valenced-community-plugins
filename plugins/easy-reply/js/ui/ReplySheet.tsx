@@ -7,7 +7,7 @@ import { useState } from 'react'
 import { sendReply } from '../discord'
 import type { ChannelLike, MessageLike } from '../types'
 
-const { BottomSheet, BottomSheetTitleHeader, Button, Stack, Text, TextInput } = Design
+const { BottomSheet, BottomSheetTitleHeader, Button, Stack, Text, TextArea } = Design
 
 const SheetKey = 'easy-reply.ReplyComposer'
 
@@ -68,9 +68,8 @@ function ReplySheet({
 						{preview}
 					</Text>
 				) : null}
-				<TextInput
+				<TextArea
 					label="Message"
-					multiline
 					autoFocus
 					placeholder={`Message ${authorName}...`}
 					value={text}
