@@ -224,7 +224,7 @@
       "author": "cocobo1 <767650984175992833> (https://cocobo1.dev \"Website\") (https://github.com/c0c0b01 \"GitHub\") (https://github.com/sponsors/c0c0b01 \"Donate\")",
       "icon": "BeakerIcon",
       "channels": {
-        "latest": "1.1.1"
+        "latest": "1.1.2"
       },
       "versions": {
         "1.0.0": {
@@ -263,6 +263,19 @@
             },
             "discord": {
               "version": "*"
+            }
+          }
+        },
+        "1.1.2": {
+          "url": "https://community.valenced.app/pool/dev.cocobo1.easy-experiments@1.1.2.zip",
+          "sha256": "73b33bdd4d5bbf24bed6c2eca1e26e0a59bc448291c64f2b2a615e4d018373f6",
+          "size": 1719,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15 <=360.15"
             }
           }
         }
