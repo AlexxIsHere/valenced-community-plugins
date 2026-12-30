@@ -268,6 +268,30 @@
         }
       }
     },
+    "dev.cocobo1.easy-reply": {
+      "name": "Easy Reply",
+      "description": "Lets you reply and react to notifications without leaving your current chat",
+      "author": "cocobo1 <767650984175992833> (https://cocobo1.dev \"Website\") (https://github.com/c0c0b01 \"GitHub\") (https://github.com/sponsors/c0c0b01 \"Donate\")",
+      "icon": "ic_swipe_reply_24px",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://community.valenced.app/pool/dev.cocobo1.easy-reply@1.0.0.zip",
+          "sha256": "f35853748c638df209090ab5dbe2687f262310483b494d1dc2600185d1d6fec3",
+          "size": 3429,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15 <=360.15"
+            }
+          }
+        }
+      }
+    },
     "dev.cocobo1.painter-lib": {
       "name": "Painter",
       "description": "Provides a library to make dynamic theming easier",
