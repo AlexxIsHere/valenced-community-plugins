@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "id": "dev.you.spotify-to-ytmusic",
+  "id": "dev.alexxishere.spotify-to-ytmusic",
   "name": "Spotify to YouTube Music",
-  "author": "Your Name",
+  "author": "AlexxIsHere",
   "description": "Opens friend Spotify listening statuses directly in YouTube Music.",
   "version": "1.8.3",
   "dependencies": {
